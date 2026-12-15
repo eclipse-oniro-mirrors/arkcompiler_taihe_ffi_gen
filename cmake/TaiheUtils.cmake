@@ -284,7 +284,6 @@ function(build_ets_target ets_file output_dir abc_file dump_file ets_files arkts
     OUTPUT ${abc_file} # 输出文件
     COMMAND ${ETS_COMPILER} ${ets_file}
     --output ${abc_file}
-    --extension ets
     --arktsconfig ${arktsconfig} # 生成命令
     && ${ETS_DISASM} ${abc_file} ${dump_file}
     DEPENDS ${ets_file} ${ets_files} ${arktsconfig} # 输入文件依赖
@@ -304,8 +303,8 @@ function(abc_link demo_name main_abc ets_files)
     get_filename_component(ETS_NAME_P ${ETS_FILE} NAME)
     string(REGEX REPLACE "\\.[^.]*$" "" ETS_NAME "${ETS_NAME_P}")
 
-    set(ABC_FILE "${BUILD_DIR}/${ETS_NAME}.ets.abc")
-    set(DUMP_FILE "${BUILD_DIR}/${ETS_NAME}.ets.abc.dump")
+    set(ABC_FILE "${BUILD_DIR}/${ETS_NAME}.ats.abc")
+    set(DUMP_FILE "${BUILD_DIR}/${ETS_NAME}.ats.abc.dump")
 
     build_ets_target(${ETS_FILE} ${BUILD_DIR} ${ABC_FILE} ${DUMP_FILE} "${ets_files}" ${ARKTSCONFIG})
     list(APPEND ABC_FILES "${ABC_FILE}")
