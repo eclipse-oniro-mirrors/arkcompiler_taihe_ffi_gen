@@ -347,8 +347,6 @@ class ArkToolchain:
                 input_file,
                 "--output",
                 output_file,
-                "--extension",
-                "ets",
                 "--arktsconfig",
                 arktsconfig_file,
             ]
