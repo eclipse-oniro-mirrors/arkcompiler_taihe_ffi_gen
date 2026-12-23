@@ -106,7 +106,7 @@ public:
         if (m_handle->len == 0) {
             return;
         }
-        std::destroy_at(&m_handle->buffer[m_handle->len]);
+        std::destroy_at(&m_handle->buffer[m_handle->len - 1]);
         --m_handle->len;
     }
 
