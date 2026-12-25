@@ -183,6 +183,7 @@ public:
         std::size_t required_cap = m_handle->size;
         if (required_cap >= m_handle->cap) {
             reserve(required_cap * MAP_GROWTH_FACTOR);
+            index = std::hash<K>()(node->item.first) % m_handle->cap;
         }
         return {iterator(m_handle->bucket, node, index, m_handle->cap), true};
     }
